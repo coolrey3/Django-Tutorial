@@ -1,4 +1,5 @@
-# Development dependencies
+# Development dependencies (flexible version ranges)
+# For reproducible builds, use requirements-dev.lock instead
 -r requirements.txt
 
 # Testing

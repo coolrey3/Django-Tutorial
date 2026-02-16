@@ -1,0 +1,7 @@
+# Production dependencies with pinned versions
+# Generated: 2026-02-16
+# This file locks exact versions for reproducible builds
+
+Django==2.2.28
+pytz==2024.1
+sqlparse==0.4.4
