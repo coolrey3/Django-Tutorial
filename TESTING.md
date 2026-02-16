@@ -72,15 +72,23 @@ mypy .
 ```
 
 ### 5. Dependency Management
-- **requirements.txt**: Production dependencies
-- **requirements-dev.txt**: Development dependencies (testing, linting, etc.)
+- **requirements.txt**: Production dependencies (flexible ranges)
+- **requirements-dev.txt**: Development dependencies (flexible ranges)
+- **requirements.lock**: Pinned production versions for reproducible builds
+- **requirements-dev.lock**: Pinned dev versions for reproducible builds
+
+**Lock files ensure consistent builds** across environments by pinning exact versions.
 
 ```bash
-# Install production dependencies
+# Install production dependencies (latest within range)
 pip install -r requirements.txt
 
-# Install development dependencies
+# Install development dependencies (latest within range)
 pip install -r requirements-dev.txt
+
+# Install with exact pinned versions (recommended for CI/production)
+pip install -r requirements.lock
+pip install -r requirements-dev.lock
 ```
 
 ## Running the Full CI Pipeline Locally
@@ -147,8 +155,10 @@ class YourViewTests(TestCase):
 ## Tech Debt Improvements
 
 ✅ **Completed**:
-- [x] Added requirements.txt for dependency management
-- [x] Added requirements-dev.txt for development dependencies
+- [x] Added requirements.txt for dependency management (flexible ranges)
+- [x] Added requirements-dev.txt for development dependencies (flexible ranges)
+- [x] Added requirements.lock for pinned production versions
+- [x] Added requirements-dev.lock for pinned dev versions
 - [x] Set up pytest with Django integration
 - [x] Added pytest-cov for coverage tracking
 - [x] Created CI/CD pipeline with GitHub Actions
